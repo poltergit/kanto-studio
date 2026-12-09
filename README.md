@@ -26,6 +26,6 @@ This is a dependency-free static site. Open `index.html` in a browser or serve t
 ## Files
 
 - `index.html` — brand story, mission, vision, goal, objectives, and service information
-- `styles.css` — responsive brand system and layouts
-- `script.js` — responsive navigation
-- `favicon.svg` — Kanto corner mark reconstructed from the supplied brand artwork
+- `styles.css`, `motion.css`, `art-direction.css` — responsive brand system, motion, and visual effects
+- `script.js` — navigation, scroll progress, pointer parallax, and the four-stage process visual
+- `assets/kanto-monogram.png` — crop of the supplied K monogram artwork, reused as the mark and favicon
