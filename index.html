@@ -3,91 +3,182 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3efea" />
-    <meta name="description" content="Kanto Studio is an independent full-stack web development, UI/UX design, and data architecture studio turning scattered concepts into reliable digital products." />
+    <meta name="theme-color" content="#181A1B" />
+    <meta name="description" content="Kanto Studio turns messy ideas into working prototypes and production web applications." />
     <title>Kanto Studio — Ideas take form here</title>
     <link rel="icon" type="image/png" href="assets/kanto-monogram.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="motion.css" />
-    <link rel="stylesheet" href="art-direction.css" />
-    <link rel="stylesheet" href="world.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
-    <script src="world.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-orbit" aria-hidden="true"></div>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="Kanto Studio home">
-        <img class="brand-symbol" src="assets/kanto-monogram.png" alt="Kanto Studio monogram" />
-        <span class="brand-wordmark">KANTO <b>STUDIO</b></span>
+        <img src="assets/kanto-monogram.png" alt="" />
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="#identity">Identity</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+      <p class="studio-location">MANILA / REMOTE<br /><b id="studio-clock">10:38:30</b></p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#field">Field notes</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="regen-button" type="button" aria-label="Generate another Kanto map">
+        <span>Generate</span><b>↻</b>
+      </button>
     </header>
 
     <main id="main">
-      <section class="hero section-wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> Independent full-stack product studio</p>
-          <h1>Where ideas<br />take <span>form.</span></h1>
-          <p class="hero-lede">Kanto Studio turns scattered concepts into working prototypes and reliable digital products—through thoughtful interface design, transparent engineering, and a steady hand from first sketch to deployment.</p>
-          <a class="hero-link" href="#services">See what we build <span>↓</span></a>
-          <div class="hero-index"><span class="mono">01 / THE CORNER WHERE IDEAS MEET</span><span class="index-line"></span><span>Scroll to explore</span></div>
+      <section class="street-stage" aria-label="Generative Kanto street installation">
+        <canvas id="kanto-canvas" aria-hidden="true"></canvas>
+        <div class="stage-wash" aria-hidden="true"></div>
+        <div class="kanto-world" aria-hidden="true">
+          <div class="world-floor"></div>
+          <div class="street-block block-a"><span>KANTO</span><i></i><i></i></div>
+          <div class="street-block block-b"><span>FIELD<br />WORK</span><i></i></div>
+          <div class="street-block block-c"><span>04</span><i></i><i></i></div>
+          <div class="street-sign"><b>K</b><span>THE CORNER</span></div>
+          <div class="world-wire wire-a"></div>
+          <div class="world-wire wire-b"></div>
+          <div class="world-wire wire-c"></div>
         </div>
-        <div class="hero-scene" aria-label="A notebook sketch beside a generative Kanto block visualization">
-          <canvas class="block-canvas" id="block-canvas" aria-hidden="true"></canvas>
-          <canvas class="world-canvas hero-world" id="hero-world" aria-hidden="true"></canvas>
-          <div class="scene-code"><div class="scene-window"><div class="window-bar"><i></i><i></i><i></i><span>kanto / systems</span></div><div class="code-content"><span class="code-muted">// Make it useful. Make it last.</span><br /><span class="code-mint">const</span> <span class="code-white">product</span> = {<br /><span class="code-white indent">idea:</span> <span class="code-amber">"rough"</span>,<br /><span class="code-white indent">people:</span> <span class="code-amber">"at the center"</span>,<br /><span class="code-white indent">built:</span> <span class="code-mint">true</span><br />};<br /><br /><span class="code-mint">build</span>(product); <span class="cursor"></span></div><div class="code-status"><span>● SYSTEMS IN SHAPE</span><span>01 — 04</span></div></div></div>
-          <div class="scene-mark"><img src="assets/kanto-monogram.png" alt="" /><span class="mono">MONOGRAM / KANTO</span></div>
-          <div class="scene-notebook"><div class="notebook-label mono">NOTES FROM THE FIRST SKETCH</div><div class="sketch-flow"><div class="sketch-box sketch-start">rough<br />idea</div><span class="sketch-arrow">→</span><div class="sketch-box sketch-mid">clear<br />direction</div><span class="sketch-arrow">→</span><div class="sketch-box sketch-end">working<br />product</div></div><div class="sketch-lines"><i></i><i></i><i></i></div><div class="notebook-scribble">start here<span>↗</span></div></div>
-          <div class="scene-caption"><span class="caption-pin"></span><span class="mono">SCATTERED IDEA</span><span class="caption-spacer"></span><span class="mono">WORKING PRODUCT</span></div>
+        <div class="stage-index mono"><span>01</span><i></i><b>IDEAS / TAKE / FORM</b></div>
+        <div class="stage-title">
+          <p class="eyebrow"><span></span> Independent digital product studio</p>
+          <h1><span>At the corner,</span><em>something starts.</em></h1>
+        </div>
+        <aside class="stage-note">
+          <span class="mono">KANTO / N</span>
+          <p>Street corner.<br />Shared direction.<br />Working product.</p>
+        </aside>
+        <button class="drag-cue" type="button"><span>Move through the block</span><i>＋</i></button>
+        <div class="stage-footer mono"><span>SCROLL TO EXPLORE</span><span>14.5995° N / 120.9842° E</span></div>
+      </section>
+
+      <section class="manifesto" id="field">
+        <p class="section-index mono">02 / FIELD NOTE</p>
+        <div class="manifesto-copy">
+          <p>Kanto is the familiar place where paths cross.</p>
+          <h2>We turn <em>messy</em><br />into <em>working.</em></h2>
+        </div>
+        <div class="manifesto-object" aria-hidden="true">
+          <div class="object-grid"></div>
+          <span class="object-k">K</span>
+          <span class="object-code mono">IDEA 01<br />DIRECTION 02<br />SYSTEM 03<br />LAUNCH 04</span>
         </div>
       </section>
 
-      <section class="brand-statement" id="identity"><div class="statement-label mono">KANTO /ˈKANTOʊ/</div><p><em>Kanto</em> is the corner—the familiar place where paths cross. We bring that neighborhood warmth to the work, and the rigor of a well-built system to what comes next.</p><span class="statement-symbol">⌜</span></section>
-
-      <section class="identity-section section-pad"><div class="section-heading"><div><p class="eyebrow">01 / What we stand for</p><h2>A steady partner<br />for the <em>whole build.</em></h2></div><p class="section-intro">We work where product thinking, interface design, and engineering meet—helping ambitious ideas become dependable tools for real people.</p></div>
-        <div class="identity-grid"><article class="identity-card mission-card"><span class="card-index mono">OUR MISSION / 01</span><span class="identity-icon">↗</span><h3>Take the idea<br />all the way.</h3><p>To take founders, local ventures, and teams from scattered concepts to reliable, well-crafted digital products through transparent engineering, thoughtful interface design, and working prototypes.</p></article><article class="identity-card vision-card"><span class="card-index mono">OUR VISION / 02</span><span class="identity-icon">⌂</span><h3>Build with rigor.<br />Stay human.</h3><p>To be a trusted neighborhood-rooted product studio where ambitious ideas are built with architectural rigor, human warmth, and zero unnecessary bloat.</p></article><article class="identity-card goal-card"><span class="card-index mono">OUR GOAL / 03</span><span class="identity-icon">⌁</span><h3>Close the<br />distance.</h3><p>Close the gap between rough ideation and production launch—giving clients a steady, end-to-end technical partner so they feel in good hands from the first wireframe to deployment.</p></article></div>
+      <section class="identity-grid" aria-label="Mission vision and goal">
+        <article>
+          <span class="identity-index mono">01 / MISSION</span>
+          <div class="identity-graphic mission-mark" aria-hidden="true"><i></i><i></i><i></i><b>↗</b></div>
+          <h2>Take the idea<br />all the way.</h2>
+          <p>Move founders and teams from scattered concepts to reliable, well-crafted digital products through transparent engineering and working prototypes.</p>
+        </article>
+        <article>
+          <span class="identity-index mono">02 / VISION</span>
+          <div class="identity-graphic vision-mark" aria-hidden="true"><b>K</b><i></i></div>
+          <h2>Build with rigor.<br />Stay human.</h2>
+          <p>Become a trusted, neighborhood-rooted product studio where ambitious ideas get warmth, structure, and no unnecessary bloat.</p>
+        </article>
+        <article>
+          <span class="identity-index mono">03 / GOAL</span>
+          <div class="identity-graphic goal-mark" aria-hidden="true"><span></span><span></span><span></span><b>⌁</b></div>
+          <h2>Close the<br />distance.</h2>
+          <p>Bridge rough ideation and production launch, giving every client a steady technical partner from the first wireframe to deployment.</p>
+        </article>
       </section>
 
-      <section class="services-section section-pad" id="services"><div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-rule"></span> 02 / What we do</p><h2>Four ways to<br /><em>move an idea forward.</em></h2></div><p class="section-intro">Bring us the early notes, the tangled workflow, or the product that needs a stronger foundation. We can meet you at any point in the build.</p></div>
-        <div class="service-list">
-          <article class="service-row"><span class="service-number mono">01</span><div class="service-symbol symbol-web">&lt;/&gt;</div><div class="service-copy"><h3>Full-Stack Web Development</h3><p>End-to-end engineering of responsive web applications, custom platforms, APIs, and production deployments built for speed and maintainability.</p></div><span class="service-mark">↗</span></article>
-          <article class="service-row"><span class="service-number mono">02</span><div class="service-symbol symbol-design">✳</div><div class="service-copy"><h3>UI/UX & Product Design</h3><p>User flows, wireframes, interactive prototypes, and clean design systems that make complex workflows intuitive and uncluttered.</p></div><span class="service-mark">↗</span></article>
-          <article class="service-row"><span class="service-number mono">03</span><div class="service-symbol symbol-data">⌘</div><div class="service-copy"><h3>Data & System Architecture</h3><p>Structured database modeling, data pipelines, dashboards, and agentic or generative integrations that keep applications scalable and dependable.</p></div><span class="service-mark">↗</span></article>
-          <article class="service-row"><span class="service-number mono">04</span><div class="service-symbol symbol-prototype">▧</div><div class="service-copy"><h3>Rapid Prototyping & MVP Sprints</h3><p>Turn rough notes and early concepts into clickable, working prototypes to validate ideas quickly before full-scale buildout.</p></div><span class="service-mark">↗</span></article>
+      <section class="services" id="services">
+        <header class="section-heading">
+          <p class="section-index mono">03 / WHAT WE BUILD</p>
+          <h2>Four ways through<br />the <em>block.</em></h2>
+        </header>
+        <div class="service-board">
+          <article class="service-row" data-service="01">
+            <span class="service-number mono">01</span>
+            <div class="service-art art-code" aria-hidden="true"><span>{ }</span><i></i><i></i><i></i></div>
+            <div><h3>Full-Stack Development</h3><p>Responsive applications, custom platforms, APIs, and production deployments built for speed and maintainability.</p></div>
+            <button type="button" aria-label="Explore full-stack development">↗</button>
+          </article>
+          <article class="service-row" data-service="02">
+            <span class="service-number mono">02</span>
+            <div class="service-art art-wire" aria-hidden="true"><i></i><i></i><i></i><span>UX</span></div>
+            <div><h3>UI/UX &amp; Product Design</h3><p>User flows, wireframes, prototypes, and design systems that make complex work clear.</p></div>
+            <button type="button" aria-label="Explore UI and UX design">↗</button>
+          </article>
+          <article class="service-row" data-service="03">
+            <span class="service-number mono">03</span>
+            <div class="service-art art-data" aria-hidden="true"><i></i><i></i><i></i><i></i><b>84</b></div>
+            <div><h3>Data &amp; System Architecture</h3><p>Database structures, pipelines, dashboards, and practical integrations that keep products dependable and scalable.</p></div>
+            <button type="button" aria-label="Explore data and system architecture">↗</button>
+          </article>
+          <article class="service-row" data-service="04">
+            <span class="service-number mono">04</span>
+            <div class="service-art art-mvp" aria-hidden="true"><span>Rough</span><i>→</i><b>Live</b></div>
+            <div><h3>Rapid Prototypes &amp; MVPs</h3><p>Clickable, working versions of rough concepts—early enough to test assumptions and shorten the road to launch.</p></div>
+            <button type="button" aria-label="Explore prototypes and MVPs">↗</button>
+          </article>
         </div>
       </section>
 
-      <section class="objectives-section section-pad"><div class="section-heading light-heading"><div><p class="eyebrow">03 / What the work is for</p><h2>Useful now.<br /><em>Ready to grow.</em></h2></div><p class="section-intro">The goal is a product people can use and a system your team can trust—not a prototype that stops at the presentation.</p></div><div class="objective-layout"><div class="objective-note"><span class="mono">FROM FIRST WIREFRAME<br />TO DEPLOYMENT</span><div class="objective-diagram"><div class="diagram-node node-one">IDEA</div><div class="diagram-node node-two">PROTOTYPE</div><div class="diagram-node node-three">PRODUCT</div><div class="diagram-node node-four">PRODUCTION</div><div class="diagram-connector connector-one"></div><div class="diagram-connector connector-two"></div><div class="diagram-connector connector-three"></div><span class="diagram-pulse"></span></div><span class="mono note-bottom">STEADY / VISIBLE / BUILT TO LAST</span></div><div class="objective-copy"><p class="eyebrow">Our objective</p><h3>Make the path from idea to launch feel clear, collaborative, and dependable.</h3><p>We put working prototypes in people’s hands, make complex workflows easier to use, give products a sound technical foundation, and carry the build through production deployment.</p><div class="objective-points"><span><b>01</b> Validate with working prototypes.</span><span><b>02</b> Make interfaces thoughtful and clear.</span><span><b>03</b> Build dependable systems and architecture.</span><span><b>04</b> Deliver software ready for real use.</span></div></div></div></section>
+      <section class="process" id="process">
+        <header class="process-heading">
+          <p class="section-index mono">04 / THE WAY THROUGH</p>
+          <h2>From first note<br />to <em>live thing.</em></h2>
+        </header>
+        <div class="process-map">
+          <article class="active" data-step="0">
+            <span class="mono">01 / LISTEN</span><h3>Shape the<br />real problem.</h3><p>We start close to the work, map the people and workflow, and separate what matters from what merely sounds good.</p>
+          </article>
+          <article data-step="1">
+            <span class="mono">02 / MAKE</span><h3>Put the idea<br />in people’s hands.</h3><p>Wireframes turn into something clickable. Assumptions become questions we can answer by using the thing.</p>
+          </article>
+          <article data-step="2">
+            <span class="mono">03 / BUILD</span><h3>Connect the<br />whole system.</h3><p>Interface, engineering, data, and infrastructure come together into one deliberate, maintainable product.</p>
+          </article>
+          <article data-step="3">
+            <span class="mono">04 / SHIP</span><h3>Leave it ready<br />for real use.</h3><p>We test, document, deploy, and make the next step visible—because a working product should keep working.</p>
+          </article>
+        </div>
+      </section>
 
-      <section class="journey-section" id="approach">
-        <div class="journey-heading"><p class="eyebrow"><span class="eyebrow-rule"></span> The work / from scattered to shipped</p><h2>Every idea has<br />a next <em>form.</em></h2><p>See how an early thought moves through design, engineering, and into a product ready for real people.</p></div>
-        <div class="journey-grid">
-          <div class="journey-steps">
-            <article class="journey-step is-active" data-journey-step="1"><span class="step-label mono">01 / LISTEN & SHAPE</span><h3>Start with the messy notes.</h3><p>We get close to the problem, map the people and workflows, and find the clearest first version of the idea.</p><span class="step-output">OUTCOME / A SHARED DIRECTION</span></article>
-            <article class="journey-step" data-journey-step="2"><span class="step-label mono">02 / PROTOTYPE</span><h3>Make it something you can try.</h3><p>Flows and wireframes become an interactive prototype—so assumptions can be tested before the full build.</p><span class="step-output">OUTCOME / A WORKING PROTOTYPE</span></article>
-            <article class="journey-step" data-journey-step="3"><span class="step-label mono">03 / DESIGN & ENGINEER</span><h3>Give it a sound foundation.</h3><p>Thoughtful interfaces meet carefully structured data, dependable APIs, and the systems underneath.</p><span class="step-output">OUTCOME / PRODUCT & ARCHITECTURE</span></article>
-            <article class="journey-step" data-journey-step="4"><span class="step-label mono">04 / DEPLOY</span><h3>Put it to work in the real world.</h3><p>Responsive applications and custom platforms move through production deployment, built for speed and maintainability.</p><span class="step-output">OUTCOME / READY FOR REAL USE</span></article>
+      <section class="field-notes">
+        <div class="field-image">
+          <img src="Gemini_Generated_Image_eeyjoveeyjoveeyj.jpeg" alt="Kanto Studio mood board with code, wireframes, street architecture, and identity palette" />
+          <span class="mono">FIELD IMAGE / 14.5995° N</span>
+        </div>
+        <div class="field-copy">
+          <p class="section-index mono">05 / OUR VISUAL WORLD</p>
+          <h2>Concrete outside.<br /><em>Systems within.</em></h2>
+          <p>Weathered walls, afternoon light, pencil marks, terminal windows, and the steady hum of a working shop. The tension is the identity: human in its roots, exact in its details.</p>
+          <div class="palette">
+            <span style="--swatch:#181A1B;color:#fff"><b>ASPHALT</b><i>#181A1B</i></span>
+            <span style="--swatch:#F3EFEA"><b>CONCRETE</b><i>#F3EFEA</i></span>
+            <span style="--swatch:#22C55E"><b>MINT</b><i>#22C55E</i></span>
+            <span style="--swatch:#D97706;color:#fff"><b>AMBER</b><i>#D97706</i></span>
           </div>
-          <div class="journey-visual-wrap"><div class="journey-visual" data-active="1" aria-live="polite">
-            <div class="journey-art art-notes" data-visual="1"><div class="art-meta mono">KANTO WORKSHOP / NOTES</div><div class="paper-sheet"><span class="paper-tag mono">WHAT IF WE COULD…</span><b>Make the<br />hard part<br /><em>feel simple.</em></b><div class="paper-scribble">start with<br />the person <span>↗</span></div><i class="paper-rule"></i><i class="paper-rule short"></i></div><div class="artifact-caption mono">01 / FIND THE REAL PROBLEM</div></div>
-            <div class="journey-art art-prototype" data-visual="2"><div class="art-meta mono">INTERACTIVE WIREFRAME / 02</div><div class="wireframe-board"><div class="wire-nav"><i></i><i></i><i></i><span></span></div><div class="wire-hero"><i></i><b></b><b></b><span></span></div><div class="wire-cards"><i></i><i></i><i></i></div><div class="wire-link">PROTOTYPE <b>↗</b></div></div><div class="artifact-caption mono">02 / TEST THE EXPERIENCE</div></div>
-            <div class="journey-art art-systems" data-visual="3"><div class="art-meta mono">SYSTEM MAP / 03</div><div class="system-map"><div class="system-node node-client">CLIENT</div><div class="system-node node-api">API</div><div class="system-node node-data">DATA</div><div class="system-node node-service">SERVICES</div><i class="map-line ml-one"></i><i class="map-line ml-two"></i><i class="map-line ml-three"></i><i class="map-line ml-four"></i><span class="map-core">K</span></div><div class="artifact-caption mono">03 / CONNECT THE SYSTEM</div></div>
-            <div class="journey-art art-deploy" data-visual="4"><div class="art-meta mono">DEPLOYMENT / 04</div><div class="deploy-window"><div class="deploy-bar"><i></i><i></i><i></i><span>kanto / product</span></div><div class="deploy-body"><div class="deploy-side"><i></i><i></i><i></i></div><div class="deploy-main"><span class="mono">YOUR NEXT STEP, IN VIEW</span><b>Clear tools.<br />Steady progress.</b><div class="deploy-metrics"><i></i><i></i><i></i></div><div class="deploy-line"></div></div></div><div class="deploy-status"><span>● LIVE & READY</span><span>100%</span></div></div><div class="artifact-caption mono">04 / READY FOR REAL USE</div></div>
-            <canvas class="world-canvas journey-canvas" id="journey-world" aria-hidden="true"></canvas>
-          </div><div class="journey-controls"><span class="mono" id="journey-current">01 — 04</span><div><button type="button" class="journey-prev" aria-label="Previous stage">←</button><button type="button" class="journey-next" aria-label="Next stage">→</button></div><div class="journey-progress"><span></span></div></div></div>
         </div>
       </section>
 
-      <section class="visual-world section-pad"><div class="visual-copy"><p class="eyebrow">05 / Our visual world</p><h2>Real-world grit.<br /><em>Digital precision.</em></h2><p>Weathered concrete, warm timber, notebook sketches, and afternoon light sit beside terminal windows, system diagrams, and interactive wireframes. The contrast is the character: grounded in the everyday, exact in the details.</p><div class="visual-legend"><span><i class="legend-tactile"></i>Tactile / unhurried</span><span><i class="legend-digital"></i>Precise / engineered</span></div></div><div class="palette-board"><div class="palette-note mono">KANTO STUDIO / COLOR NOTES</div><div class="swatches"><div class="swatch asphalt"><span>KANTO<br />ASPHALT</span><b>#181A1B</b></div><div class="swatch concrete"><span>WARM<br />CONCRETE</span><b>#F3EFEA</b></div><div class="swatch mint"><span>TERMINAL<br />MINT</span><b>#22C55E</b></div><div class="swatch amber"><span>STREETLIGHT<br />AMBER</span><b>#D97706</b></div></div><div class="type-sample"><span class="mono">TYPE / 01</span><strong>Ideas take form.</strong><span class="mono">SPACE GROTESK · PLUS JAKARTA SANS · JETBRAINS MONO</span></div></div></section>
-
-      <section class="contact-section" id="contact"><div class="contact-inner"><p class="eyebrow"><span class="eyebrow-rule"></span> Start with what you have</p><h2>Every good build<br />starts <em>somewhere.</em></h2><p>Bring the rough idea, the open question, or the workflow that’s getting in the way. We’ll start with the real problem and find the next useful step.</p><span class="contact-note mono">KANTO STUDIO / IDEAS TAKE FORM HERE</span></div></section>
+      <section class="contact" id="contact">
+        <p class="section-index mono">06 / THE NEXT CORNER</p>
+        <h2>Have a rough idea?<br /><em>Bring it here.</em></h2>
+        <a href="mailto:hello@kanto.studio">hello@kanto.studio <span>↗</span></a>
+      </section>
     </main>
-    <footer class="site-footer"><a class="brand" href="#top" aria-label="Kanto Studio home"><img class="brand-symbol" src="assets/kanto-monogram.png" alt="" /><span class="brand-wordmark">KANTO <b>STUDIO</b></span></a><span class="footer-line">Ideas take form here.</span><a href="#top" class="back-top">Back to top ↑</a><span class="footer-copy mono">© <span id="year">2026</span> KANTO STUDIO</span></footer>
+
+    <footer>
+      <a class="footer-brand" href="#top"><img src="assets/kanto-monogram.png" alt="" /><span>KANTO <b>STUDIO</b></span></a>
+      <span>Ideas take form here.</span>
+      <a href="#top">Back to top ↑</a>
+      <span class="mono">© <b id="year">2026</b> KANTO STUDIO</span>
+    </footer>
   </body>
 </html>
