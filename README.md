@@ -26,6 +26,7 @@ This is a dependency-free static site. Open `index.html` in a browser or serve t
 ## Files
 
 - `index.html` — brand story, mission, vision, goal, objectives, and service information
-- `styles.css`, `motion.css`, `art-direction.css` — responsive brand system, motion, and visual effects
-- `script.js` — navigation, scroll progress, pointer parallax, and the four-stage process visual
+- `styles.css`, `motion.css`, `art-direction.css`, `world.css` — responsive brand system, motion, and 3D scene treatments
+- `script.js` — navigation, scroll progress, pointer parallax, and the four-stage process sequence
+- `world.js` — procedural, scroll-reactive 3D Kanto block scenes rendered on canvas
 - `assets/kanto-monogram.png` — crop of the supplied K monogram artwork, reused as the mark and favicon

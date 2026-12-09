@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="motion.css" />
     <link rel="stylesheet" href="art-direction.css" />
+    <link rel="stylesheet" href="world.css" />
     <script src="script.js" defer></script>
+    <script src="world.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +38,9 @@
           <a class="hero-link" href="#services">See what we build <span>↓</span></a>
           <div class="hero-index"><span class="mono">01 / THE CORNER WHERE IDEAS MEET</span><span class="index-line"></span><span>Scroll to explore</span></div>
         </div>
-        <div class="hero-scene" aria-label="A notebook sketch beside a dark engineering workspace">
+        <div class="hero-scene" aria-label="A notebook sketch beside a generative Kanto block visualization">
+          <canvas class="block-canvas" id="block-canvas" aria-hidden="true"></canvas>
+          <canvas class="world-canvas hero-world" id="hero-world" aria-hidden="true"></canvas>
           <div class="scene-code"><div class="scene-window"><div class="window-bar"><i></i><i></i><i></i><span>kanto / systems</span></div><div class="code-content"><span class="code-muted">// Make it useful. Make it last.</span><br /><span class="code-mint">const</span> <span class="code-white">product</span> = {<br /><span class="code-white indent">idea:</span> <span class="code-amber">"rough"</span>,<br /><span class="code-white indent">people:</span> <span class="code-amber">"at the center"</span>,<br /><span class="code-white indent">built:</span> <span class="code-mint">true</span><br />};<br /><br /><span class="code-mint">build</span>(product); <span class="cursor"></span></div><div class="code-status"><span>● SYSTEMS IN SHAPE</span><span>01 — 04</span></div></div></div>
           <div class="scene-mark"><img src="assets/kanto-monogram.png" alt="" /><span class="mono">MONOGRAM / KANTO</span></div>
           <div class="scene-notebook"><div class="notebook-label mono">NOTES FROM THE FIRST SKETCH</div><div class="sketch-flow"><div class="sketch-box sketch-start">rough<br />idea</div><span class="sketch-arrow">→</span><div class="sketch-box sketch-mid">clear<br />direction</div><span class="sketch-arrow">→</span><div class="sketch-box sketch-end">working<br />product</div></div><div class="sketch-lines"><i></i><i></i><i></i></div><div class="notebook-scribble">start here<span>↗</span></div></div>
@@ -75,6 +79,7 @@
             <div class="journey-art art-prototype" data-visual="2"><div class="art-meta mono">INTERACTIVE WIREFRAME / 02</div><div class="wireframe-board"><div class="wire-nav"><i></i><i></i><i></i><span></span></div><div class="wire-hero"><i></i><b></b><b></b><span></span></div><div class="wire-cards"><i></i><i></i><i></i></div><div class="wire-link">PROTOTYPE <b>↗</b></div></div><div class="artifact-caption mono">02 / TEST THE EXPERIENCE</div></div>
             <div class="journey-art art-systems" data-visual="3"><div class="art-meta mono">SYSTEM MAP / 03</div><div class="system-map"><div class="system-node node-client">CLIENT</div><div class="system-node node-api">API</div><div class="system-node node-data">DATA</div><div class="system-node node-service">SERVICES</div><i class="map-line ml-one"></i><i class="map-line ml-two"></i><i class="map-line ml-three"></i><i class="map-line ml-four"></i><span class="map-core">K</span></div><div class="artifact-caption mono">03 / CONNECT THE SYSTEM</div></div>
             <div class="journey-art art-deploy" data-visual="4"><div class="art-meta mono">DEPLOYMENT / 04</div><div class="deploy-window"><div class="deploy-bar"><i></i><i></i><i></i><span>kanto / product</span></div><div class="deploy-body"><div class="deploy-side"><i></i><i></i><i></i></div><div class="deploy-main"><span class="mono">YOUR NEXT STEP, IN VIEW</span><b>Clear tools.<br />Steady progress.</b><div class="deploy-metrics"><i></i><i></i><i></i></div><div class="deploy-line"></div></div></div><div class="deploy-status"><span>● LIVE & READY</span><span>100%</span></div></div><div class="artifact-caption mono">04 / READY FOR REAL USE</div></div>
+            <canvas class="world-canvas journey-canvas" id="journey-world" aria-hidden="true"></canvas>
           </div><div class="journey-controls"><span class="mono" id="journey-current">01 — 04</span><div><button type="button" class="journey-prev" aria-label="Previous stage">←</button><button type="button" class="journey-next" aria-label="Next stage">→</button></div><div class="journey-progress"><span></span></div></div></div>
         </div>
       </section>

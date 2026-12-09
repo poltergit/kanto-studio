@@ -65,6 +65,7 @@ const setJourneyStep = (step) => {
   journeySteps.forEach((item, index) => item.classList.toggle("is-active", index + 1 === nextStep));
   if (journeyCurrent) journeyCurrent.textContent = `${String(nextStep).padStart(2, "0")} — 04`;
   if (journeyProgress) journeyProgress.style.width = `${nextStep * 25}%`;
+  window.dispatchEvent(new CustomEvent("kanto:journey-step", { detail: { step: nextStep } }));
 };
 
 document.querySelector(".journey-prev")?.addEventListener("click", () => {
